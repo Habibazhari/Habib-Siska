@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Neza & Siska</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue-deep: #1a3a5c;
+  --blue-mid: #2563a8;
+  --blue-light: #4a90d9;
+  --blue-pale: #dce8f5;
+  --gold: #c9a84c;
+  --gold-light: #f0d98a;
+  --white: #ffffff;
+  --cream: #f8f6f2;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Montserrat',sans-serif; background:var(--cream); color:var(--blue-deep); overflow-x:hidden; }
+
+/* ===== BUNGA SVG DECORATIONS ===== */
+.floral-corner {
+  position:absolute;
+  pointer-events:none;
+  z-index:1;
+}
+.floral-corner svg { display:block; }
+
+/* ===== BUTTERFLY ===== */
+.butterfly {
+  position:absolute;
+  pointer-events:none;
+  z-index:5;
+  animation: butterflyFloat linear infinite;
+  will-change: transform;
+}
+.butterfly svg { display:block; }
+@keyframes butterflyFloat {
+  0%   { transform: translate(0,0) rotate(-5deg) scaleX(1); }
+  20%  { transform: translate(40px,-30px) rotate(5deg) scaleX(-1); }
+  40%  { transform: translate(80px,10px) rotate(-3deg) scaleX(1); }
+  60%  { transform: translate(50px,-50px) rotate(8deg) scaleX(-1); }
+  80%  { transform: translate(-20px,-20px) rotate(-5deg) scaleX(1); }
+  100% { transform: translate(0,0) rotate(-5deg) scaleX(1); }
+}
+@keyframes wingFlap {
+  0%,100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.4); }
+}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity:0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity:1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity:0;
+  transform: translateX(-60px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-left.visible { opacity:1; transform:translateX(0); }
+.reveal-right {
+  opacity:0;
+  transform: translateX(60px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-right.visible { opacity:1; transform:translateX(0); }
+.reveal-scale {
+  opacity:0;
+  transform: scale(0.85);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal-scale.visible { opacity:1; transform:scale(1); }
+
+/* ===== COVER ===== */
+#cover {
+  min-height: 100vh;
+  background: linear-gradient(160deg, #0d2540 0%, var(--blue-deep) 60%, #1e4976 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; position:relative; overflow:hidden;
+}
+.cover-stars {
+  position:absolute; inset:0;
+  background-image: radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px);
+  background-size: 35px 35px;
+  animation: starsMove 20s linear infinite;
+}
+@keyframes starsMove {
+  from { background-position: 0 0; }
+  to { background-position: 35px 35px; }
+}
+.cover-inner { position:relative; z-index:10; padding:40px 24px; width:100%; max-width:480px; }
+.cover-tag {
+  font-size:10px; letter-spacing:5px; color:var(--gold-light);
+  text-transform:uppercase; margin-bottom:18px;
+  opacity:0; animation: fadeUp 1s 0.3s forwards;
+}
+.cover-wedding {
+  font-size:11px; letter-spacing:4px; color:rgba(255,255,255,0.55);
+  text-transform:uppercase; margin-bottom:16px;
+  opacity:0; animation: fadeUp 1s 0.5s forwards;
+}
+.cover-title {
+  font-family:'Great Vibes',cursive;
+  font-size: clamp(62px,14vw,96px);
+  color:white; line-height:1.1;
+  text-shadow: 0 4px 24px rgba(201,168,76,0.4);
+  opacity:0; animation: fadeUp 1s 0.7s forwards;
+}
+.cover-date {
+  font-size:12px; letter-spacing:4px; color:rgba(255,255,255,0.65);
+  text-transform:uppercase; margin-top:10px;
+  opacity:0; animation: fadeUp 1s 0.9s forwards;
+}
+.cover-divider {
+  width:80px; height:1px; margin:20px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0; animation: fadeUp 1s 1s forwards;
+}
+.btn-open {
+  margin-top:32px; padding:14px 40px;
+  background:transparent; border:1px solid var(--gold);
+  color:var(--gold-light); font-family:'Montserrat',sans-serif;
+  font-size:10px; letter-spacing:4px; text-transform:uppercase;
+  cursor:pointer; transition:all 0.35s; position:relative; overflow:hidden;
+  opacity:0; animation: fadeUp 1s 1.3s forwards;
+}
+.btn-open::after {
+  content:''; position:absolute; inset:0;
+  background:var(--gold); transform:translateX(-100%); transition:transform 0.35s; z-index:-1;
+}
+.btn-open:hover { color:var(--blue-deep); }
+.btn-open:hover::after { transform:translateX(0); }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ===== SECTIONS COMMON ===== */
+section { padding:80px 24px; text-align:center; position:relative; overflow:hidden; }
+.sec-eyebrow {
+  font-size:9px; letter-spacing:5px; color:var(--blue-mid);
+  text-transform:uppercase; margin-bottom:10px;
+}
+.sec-title {
+  font-family:'Great Vibes',cursive;
+  font-size:clamp(44px,10vw,64px);
+  color:var(--blue-deep); line-height:1.1;
+}
+.gold-bar {
+  width:60px; height:1px; margin:14px auto;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+.blue-bar {
+  width:60px; height:2px; margin:12px auto;
+  background:linear-gradient(90deg,transparent,var(--blue-mid),transparent);
+}
+
+/* ===== AYAT SECTION ===== */
+#ayat {
+  background: linear-gradient(135deg, #0d2540, var(--blue-deep));
+  color:white;
+}
+.ayat-text {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(15px,3.5vw,20px);
+  font-style:italic; line-height:2;
+  color:rgba(255,255,255,0.9);
+  max-width:580px; margin:24px auto 14px;
+}
+.ayat-ref { font-size:10px; letter-spacing:4px; color:var(--gold-light); text-transform:uppercase; }
+
+/* ===== COUPLE SECTION ===== */
+#couple { background:var(--cream); }
+.couple-wrap {
+  display:grid; grid-template-columns:1fr auto 1fr;
+  gap:16px; align-items:center; max-width:680px; margin:44px auto 0;
+}
+.person { text-align:center; }
+.person-name {
+  font-family:'Great Vibes',cursive; font-size:30px;
+  color:var(--blue-deep); line-height:1.15; margin-bottom:8px;
+}
+.person-sub { font-size:11px; color:#777; line-height:1.9; }
+.person-sub strong { display:block; color:var(--blue-mid); font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-top:4px; }
+.amp {
+  font-family:'Great Vibes',cursive; font-size:60px;
+  color:var(--gold); line-height:1;
+}
+
+/* ===== EVENTS ===== */
+#events { background:var(--blue-pale); }
+.events-grid {
+  display:grid; grid-template-columns:1fr 1fr;
+  gap:20px; max-width:680px; margin:40px auto 0;
+}
+.event-card {
+  background:white; border-radius:18px; padding:32px 22px;
+  box-shadow:0 4px 20px rgba(26,58,92,0.07);
+  border-top:3px solid var(--gold);
+}
+.event-label { font-size:9px; letter-spacing:4px; color:var(--gold); text-transform:uppercase; margin-bottom:12px; }
+.event-title { font-family:'Cormorant Garamond',serif; font-size:28px; font-weight:600; color:var(--blue-deep); margin-bottom:16px; }
+.event-info { font-size:12px; line-height:2.1; color:#666; }
+.event-info strong { display:block; color:var(--blue-mid); font-size:12px; font-weight:500; }
+
+/* ===== COUNTDOWN ===== */
+#countdown {
+  background:linear-gradient(135deg,#0d2540,var(--blue-deep));
+  color:white;
+}
+.countdown-row {
+  display:grid; grid-template-columns:repeat(4,1fr);
+  gap:12px; max-width:480px; margin:32px auto 0;
+}
+.count-box {
+  background:rgba(255,255,255,0.07);
+  border:1px solid rgba(201,168,76,0.3);
+  border-radius:14px; padding:22px 8px;
+}
+.count-num {
+  font-family:'Cormorant Garamond',serif;
+  font-size:44px; font-weight:300;
+  color:var(--gold-light); line-height:1; display:block;
+}
+.count-lbl { font-size:8px; letter-spacing:3px; text-transform:uppercase; color:rgba(255,255,255,0.45); margin-top:8px; display:block; }
+
+/* ===== WISHES ===== */
+#wishes { background:var(--cream); }
+.wish-form { max-width:480px; margin:32px auto 0; text-align:left; }
+.wish-form input, .wish-form textarea, .wish-form select {
+  width:100%; padding:13px 16px; margin-bottom:10px;
+  border:1px solid #d0dff0; border-radius:10px;
+  font-family:'Montserrat',sans-serif; font-size:13px;
+  color:var(--blue-deep); background:white; outline:none;
+  transition:border-color 0.3s;
+}
+.wish-form input:focus, .wish-form textarea:focus, .wish-form select:focus { border-color:var(--blue-mid); }
+.wish-form textarea { height:96px; resize:none; }
+.btn-wish {
+  width:100%; padding:14px;
+  background:var(--blue-deep); color:white; border:none;
+  border-radius:10px; font-family:'Montserrat',sans-serif;
+  font-size:10px; letter-spacing:3px; text-transform:uppercase;
+  cursor:pointer; transition:background 0.3s;
+}
+.btn-wish:hover { background:var(--blue-mid); }
+.wishes-list { max-width:480px; margin:20px auto 0; text-align:left; }
+.wish-item {
+  background:white; border-radius:14px; padding:16px 20px;
+  margin-bottom:12px; border-left:3px solid var(--gold);
+  animation: slideIn 0.4s ease;
+}
+@keyframes slideIn { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+.wish-name { font-weight:500; font-size:13px; color:var(--blue-deep); margin-bottom:4px; }
+.wish-text { font-size:12px; color:#666; line-height:1.7; }
+.wish-status { font-size:9px; letter-spacing:2px; color:var(--gold); margin-top:6px; text-transform:uppercase; }
+
+/* ===== CLOSING ===== */
+#closing {
+  background:linear-gradient(160deg, #0d2540, var(--blue-deep) 60%, #1e4976);
+  color:white; min-height:60vh;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  position:relative; overflow:hidden;
+}
+.closing-title { font-family:'Great Vibes',cursive; font-size:clamp(54px,12vw,84px); color:white; text-shadow:0 4px 20px rgba(201,168,76,0.3); margin-bottom:20px; }
+.closing-body { font-family:'Cormorant Garamond',serif; font-size:15px; font-style:italic; color:rgba(255,255,255,0.75); line-height:2; max-width:500px; margin:0 auto 24px; }
+.closing-couple { font-family:'Great Vibes',cursive; font-size:34px; color:var(--gold-light); }
+.closing-bottom { margin-top:32px; font-size:9px; letter-spacing:3px; color:rgba(255,255,255,0.25); text-transform:uppercase; }
+
+/* ===== MUSIC BTN ===== */
+.music-fab {
+  position:fixed; bottom:22px; right:22px;
+  width:48px; height:48px; background:var(--blue-deep);
+  border:2px solid var(--gold); border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  cursor:pointer; z-index:200;
+  box-shadow:0 4px 20px rgba(0,0,0,0.35);
+  color:var(--gold); font-size:20px; transition:transform 0.3s;
+}
+.music-fab:hover { transform:scale(1.1); }
+.music-fab.playing { animation:spinNote 4s linear infinite; }
+@keyframes spinNote { to { transform:rotate(360deg); } }
+
+/* RESPONSIVE */
+@media(max-width:520px) {
+  .couple-wrap { grid-template-columns:1fr; gap:0; }
+  .amp { font-size:44px; margin:8px 0; }
+  .events-grid { grid-template-columns:1fr; }
+  .countdown-row { gap:8px; }
+  .count-num { font-size:34px; }
+}
+</style>
+</head>
+<body>
+
+<!-- AUDIO -->
+<audio id="bgAudio" loop>
+  <source src="https://inv.alqisa.com/wp-content/uploads/2026/03/Tenang-Judika-Andi-Rianto-Lirik-Lagu.mp3" type="audio/mpeg">
+</audio>
+<div class="music-fab" id="musicBtn" onclick="toggleMusic()">♪</div>
+
+<!-- ==================== COVER ==================== -->
+<section id="cover">
+  <div class="cover-stars"></div>
+  <!-- Bunga pojok kiri atas -->
+  <div class="floral-corner" style="top:-10px;left:-10px;">
+    <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g opacity="0.55">
+        <!-- Ranting -->
+        <path d="M10 170 Q50 120 90 80 Q120 50 160 20" stroke="#4a90d9" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+        <path d="M30 160 Q60 130 80 100" stroke="#4a90d9" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+        <path d="M15 140 Q40 120 60 90" stroke="#4a90d9" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+        <!-- Bunga 1 - besar -->
+        <circle cx="88" cy="80" r="16" fill="#dce8f5"/>
+        <ellipse cx="88" cy="64" rx="6" ry="10" fill="#4a90d9" opacity="0.7"/>
+        <ellipse cx="100" cy="70" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(60 100 70)"/>
+        <ellipse cx="100" cy="88" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(120 100 88)"/>
+        <ellipse cx="88" cy="96" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(180 88 96)"/>
+        <ellipse cx="76" cy="88" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(240 76 88)"/>
+        <ellipse cx="76" cy="70" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(300 76 70)"/>
+        <circle cx="88" cy="80" r="8" fill="#c9a84c" opacity="0.8"/>
+        <circle cx="88" cy="80" r="4" fill="#f0d98a"/>
+        <!-- Bunga 2 - kecil -->
+        <circle cx="50" cy="120" r="10" fill="#dce8f5"/>
+        <ellipse cx="50" cy="110" rx="4" ry="7" fill="#2563a8" opacity="0.6"/>
+        <ellipse cx="58" cy="114" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(60 58 114)"/>
+        <ellipse cx="58" cy="126" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(120 58 126)"/>
+        <ellipse cx="50" cy="130" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(180 50 130)"/>
+        <ellipse cx="42" cy="126" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(240 42 126)"/>
+        <ellipse cx="42" cy="114" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(300 42 114)"/>
+        <circle cx="50" cy="120" r="5" fill="#c9a84c" opacity="0.7"/>
+        <!-- Bunga 3 - tiny -->
+        <circle cx="130" cy="40" r="7" fill="#dce8f5"/>
+        <ellipse cx="130" cy="33" rx="3" ry="5" fill="#4a90d9" opacity="0.6"/>
+        <ellipse cx="136" cy="36" rx="3" ry="5" fill="#4a90d9" opacity="0.6" transform="rotate(60 136 36)"/>
+        <ellipse cx="136" cy="44" rx="3" ry="5" fill="#4a90d9" opacity="0.6" transform="rotate(120 136 44)"/>
+        <ellipse cx="130" cy="47" rx="3" ry="5" fill="#4a90d9" opacity="0.6" transform="rotate(180 130 47)"/>
+        <ellipse cx="124" cy="44" rx="3" ry="5" fill="#4a90d9" opacity="0.6" transform="rotate(240 124 44)"/>
+        <ellipse cx="124" cy="36" rx="3" ry="5" fill="#4a90d9" opacity="0.6" transform="rotate(300 124 36)"/>
+        <circle cx="130" cy="40" r="4" fill="#c9a84c" opacity="0.7"/>
+        <!-- Daun -->
+        <ellipse cx="70" cy="100" rx="8" ry="4" fill="#4a90d9" opacity="0.3" transform="rotate(-40 70 100)"/>
+        <ellipse cx="105" cy="60" rx="8" ry="4" fill="#4a90d9" opacity="0.3" transform="rotate(-20 105 60)"/>
+        <ellipse cx="35" cy="145" rx="7" ry="3.5" fill="#2563a8" opacity="0.25" transform="rotate(-50 35 145)"/>
+      </g>
+    </svg>
+  </div>
+  <!-- Bunga pojok kanan bawah -->
+  <div class="floral-corner" style="bottom:-10px;right:-10px;">
+    <svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg" style="transform:rotate(180deg)">
+      <g opacity="0.55">
+        <path d="M10 170 Q50 120 90 80 Q120 50 160 20" stroke="#4a90d9" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+        <path d="M30 160 Q60 130 80 100" stroke="#4a90d9" stroke-width="1" fill="none" stroke-dasharray="3 3"/>
+        <circle cx="88" cy="80" r="16" fill="#dce8f5"/>
+        <ellipse cx="88" cy="64" rx="6" ry="10" fill="#4a90d9" opacity="0.7"/>
+        <ellipse cx="100" cy="70" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(60 100 70)"/>
+        <ellipse cx="100" cy="88" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(120 100 88)"/>
+        <ellipse cx="88" cy="96" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(180 88 96)"/>
+        <ellipse cx="76" cy="88" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(240 76 88)"/>
+        <ellipse cx="76" cy="70" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(300 76 70)"/>
+        <circle cx="88" cy="80" r="8" fill="#c9a84c" opacity="0.8"/>
+        <circle cx="88" cy="80" r="4" fill="#f0d98a"/>
+        <circle cx="50" cy="120" r="10" fill="#dce8f5"/>
+        <ellipse cx="50" cy="110" rx="4" ry="7" fill="#2563a8" opacity="0.6"/>
+        <ellipse cx="58" cy="114" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(60 58 114)"/>
+        <ellipse cx="58" cy="126" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(120 58 126)"/>
+        <ellipse cx="50" cy="130" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(180 50 130)"/>
+        <ellipse cx="42" cy="126" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(240 42 126)"/>
+        <ellipse cx="42" cy="114" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(300 42 114)"/>
+        <circle cx="50" cy="120" r="5" fill="#c9a84c" opacity="0.7"/>
+        <ellipse cx="70" cy="100" rx="8" ry="4" fill="#4a90d9" opacity="0.3" transform="rotate(-40 70 100)"/>
+        <ellipse cx="105" cy="60" rx="8" ry="4" fill="#4a90d9" opacity="0.3" transform="rotate(-20 105 60)"/>
+      </g>
+    </svg>
+  </div>
+  <!-- Butterfly on cover -->
+  <div class="butterfly" style="top:15%;left:8%;animation-duration:12s;animation-delay:2s;">
+    <svg width="40" height="28" viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <ellipse cx="10" cy="12" rx="9" ry="12" fill="#4a90d9" opacity="0.6" style="animation:wingFlap 0.6s ease-in-out infinite;transform-origin:19px 14px;"/>
+        <ellipse cx="30" cy="12" rx="9" ry="12" fill="#4a90d9" opacity="0.6" style="animation:wingFlap 0.6s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/>
+        <ellipse cx="11" cy="19" rx="6" ry="7" fill="#2563a8" opacity="0.5" style="animation:wingFlap 0.6s ease-in-out infinite;transform-origin:19px 14px;"/>
+        <ellipse cx="29" cy="19" rx="6" ry="7" fill="#2563a8" opacity="0.5" style="animation:wingFlap 0.6s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/>
+        <ellipse cx="20" cy="14" rx="1.5" ry="8" fill="#1a3a5c" opacity="0.8"/>
+        <circle cx="20" cy="7" r="2" fill="#1a3a5c" opacity="0.8"/>
+        <line x1="18" y1="6" x2="14" y2="2" stroke="#1a3a5c" stroke-width="0.8" opacity="0.7"/>
+        <line x1="22" y1="6" x2="26" y2="2" stroke="#1a3a5c" stroke-width="0.8" opacity="0.7"/>
+        <circle cx="8" cy="10" r="2" fill="#f0d98a" opacity="0.5"/>
+        <circle cx="32" cy="10" r="2" fill="#f0d98a" opacity="0.5"/>
+      </g>
+    </svg>
+  </div>
+  <div class="butterfly" style="top:65%;right:10%;animation-duration:15s;animation-delay:5s;">
+    <svg width="30" height="22" viewBox="0 0 40 28" xmlns="http://www.w3.org/2000/svg">
+      <g>
+        <ellipse cx="10" cy="12" rx="9" ry="12" fill="#c9a84c" opacity="0.5" style="animation:wingFlap 0.7s ease-in-out infinite;transform-origin:19px 14px;"/>
+        <ellipse cx="30" cy="12" rx="9" ry="12" fill="#c9a84c" opacity="0.5" style="animation:wingFlap 0.7s ease-in-out infinite 0.15s;transform-origin:21px 14px;"/>
+        <ellipse cx="11" cy="19" rx="6" ry="7" fill="#f0d98a" opacity="0.4" style="animation:wingFlap 0.7s ease-in-out infinite;transform-origin:19px 14px;"/>
+        <ellipse cx="29" cy="19" rx="6" ry="7" fill="#f0d98a" opacity="0.4" style="animation:wingFlap 0.7s ease-in-out infinite 0.15s;transform-origin:21px 14px;"/>
+        <ellipse cx="20" cy="14" rx="1.5" ry="8" fill="#1a3a5c" opacity="0.8"/>
+        <circle cx="20" cy="7" r="2" fill="#1a3a5c" opacity="0.8"/>
+        <line x1="18" y1="6" x2="14" y2="2" stroke="#1a3a5c" stroke-width="0.8" opacity="0.7"/>
+        <line x1="22" y1="6" x2="26" y2="2" stroke="#1a3a5c" stroke-width="0.8" opacity="0.7"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="cover-inner">
+    <p class="cover-tag">Bismillahirrahmanirrahim</p>
+    <p class="cover-wedding">The Wedding of</p>
+    <h1 class="cover-title">Neza & Siska</h1>
+    <div class="cover-divider"></div>
+    <p class="cover-date">19 · Desember · 2026 · [Lokasi Acara]</p>
+    <button class="btn-open" onclick="openInvitation()">✦ Buka Undangan ✦</button>
+  </div>
+</section>
+
+<!-- ==================== MAIN ==================== -->
+<div id="main" style="display:none;">
+
+<!-- AYAT -->
+<section id="ayat">
+  <!-- Bunga di pojok ayat -->
+  <div class="floral-corner" style="top:0;left:0;opacity:0.3;">
+    <svg width="120" height="120" viewBox="0 0 120 120"><circle cx="40" cy="40" r="12" fill="none"/><ellipse cx="40" cy="28" rx="5" ry="9" fill="#4a90d9"/><ellipse cx="50" cy="33" rx="5" ry="9" fill="#4a90d9" transform="rotate(60 50 33)"/><ellipse cx="50" cy="47" rx="5" ry="9" fill="#4a90d9" transform="rotate(120 50 47)"/><ellipse cx="40" cy="52" rx="5" ry="9" fill="#4a90d9" transform="rotate(180 40 52)"/><ellipse cx="30" cy="47" rx="5" ry="9" fill="#4a90d9" transform="rotate(240 30 47)"/><ellipse cx="30" cy="33" rx="5" ry="9" fill="#4a90d9" transform="rotate(300 30 33)"/><circle cx="40" cy="40" r="6" fill="#c9a84c"/></svg>
+  </div>
+  <div class="floral-corner" style="bottom:0;right:0;opacity:0.3;transform:rotate(180deg);">
+    <svg width="120" height="120" viewBox="0 0 120 120"><ellipse cx="40" cy="28" rx="5" ry="9" fill="#4a90d9"/><ellipse cx="50" cy="33" rx="5" ry="9" fill="#4a90d9" transform="rotate(60 50 33)"/><ellipse cx="50" cy="47" rx="5" ry="9" fill="#4a90d9" transform="rotate(120 50 47)"/><ellipse cx="40" cy="52" rx="5" ry="9" fill="#4a90d9" transform="rotate(180 40 52)"/><ellipse cx="30" cy="47" rx="5" ry="9" fill="#4a90d9" transform="rotate(240 30 47)"/><ellipse cx="30" cy="33" rx="5" ry="9" fill="#4a90d9" transform="rotate(300 30 33)"/><circle cx="40" cy="40" r="6" fill="#c9a84c"/></svg>
+  </div>
+  <div class="reveal">
+    <p class="sec-eyebrow" style="color:var(--gold-light)">— QS. Ar-Rum : 21 —</p>
+    <div class="gold-bar"></div>
+    <p class="ayat-text">"Dan di antara tanda-tanda kebesaran-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang."</p>
+    <p class="ayat-ref">QS. Ar-Rum Ayat 21</p>
+  </div>
+</section>
+
+<!-- COUPLE -->
+<section id="couple">
+  <!-- Bunga dekorasi kiri & kanan -->
+  <div class="floral-corner" style="top:20px;left:0;">
+    <svg width="140" height="200" viewBox="0 0 140 200" fill="none">
+      <g opacity="0.45">
+        <path d="M20 190 Q50 140 70 100 Q90 60 110 20" stroke="#4a90d9" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+        <circle cx="70" cy="100" r="13" fill="#dce8f5"/>
+        <ellipse cx="70" cy="87" rx="5" ry="9" fill="#4a90d9" opacity="0.65"/>
+        <ellipse cx="80" cy="92" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(60 80 92)"/>
+        <ellipse cx="80" cy="108" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(120 80 108)"/>
+        <ellipse cx="70" cy="113" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(180 70 113)"/>
+        <ellipse cx="60" cy="108" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(240 60 108)"/>
+        <ellipse cx="60" cy="92" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(300 60 92)"/>
+        <circle cx="70" cy="100" r="7" fill="#c9a84c" opacity="0.75"/>
+        <circle cx="70" cy="100" r="3.5" fill="#f0d98a"/>
+        <circle cx="40" cy="145" r="8" fill="#dce8f5"/>
+        <ellipse cx="40" cy="137" rx="3.5" ry="6" fill="#2563a8" opacity="0.6"/>
+        <ellipse cx="47" cy="141" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(60 47 141)"/>
+        <ellipse cx="47" cy="153" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(120 47 153)"/>
+        <ellipse cx="40" cy="153" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(180 40 153)"/>
+        <ellipse cx="33" cy="153" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(240 33 153)"/>
+        <ellipse cx="33" cy="141" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(300 33 141)"/>
+        <circle cx="40" cy="145" r="5" fill="#c9a84c" opacity="0.65"/>
+        <ellipse cx="55" cy="120" rx="7" ry="3.5" fill="#4a90d9" opacity="0.25" transform="rotate(-35 55 120)"/>
+        <ellipse cx="85" cy="72" rx="7" ry="3.5" fill="#4a90d9" opacity="0.25" transform="rotate(-20 85 72)"/>
+      </g>
+    </svg>
+  </div>
+  <div class="floral-corner" style="top:20px;right:0;transform:scaleX(-1);">
+    <svg width="140" height="200" viewBox="0 0 140 200" fill="none">
+      <g opacity="0.45">
+        <path d="M20 190 Q50 140 70 100 Q90 60 110 20" stroke="#4a90d9" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+        <circle cx="70" cy="100" r="13" fill="#dce8f5"/>
+        <ellipse cx="70" cy="87" rx="5" ry="9" fill="#4a90d9" opacity="0.65"/>
+        <ellipse cx="80" cy="92" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(60 80 92)"/>
+        <ellipse cx="80" cy="108" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(120 80 108)"/>
+        <ellipse cx="70" cy="113" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(180 70 113)"/>
+        <ellipse cx="60" cy="108" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(240 60 108)"/>
+        <ellipse cx="60" cy="92" rx="5" ry="9" fill="#4a90d9" opacity="0.65" transform="rotate(300 60 92)"/>
+        <circle cx="70" cy="100" r="7" fill="#c9a84c" opacity="0.75"/>
+        <circle cx="70" cy="100" r="3.5" fill="#f0d98a"/>
+        <circle cx="40" cy="145" r="8" fill="#dce8f5"/>
+        <ellipse cx="40" cy="137" rx="3.5" ry="6" fill="#2563a8" opacity="0.6"/>
+        <ellipse cx="47" cy="141" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(60 47 141)"/>
+        <ellipse cx="47" cy="153" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(120 47 153)"/>
+        <ellipse cx="40" cy="153" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(180 40 153)"/>
+        <ellipse cx="33" cy="153" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(240 33 153)"/>
+        <ellipse cx="33" cy="141" rx="3.5" ry="6" fill="#2563a8" opacity="0.6" transform="rotate(300 33 141)"/>
+        <circle cx="40" cy="145" r="5" fill="#c9a84c" opacity="0.65"/>
+        <ellipse cx="55" cy="120" rx="7" ry="3.5" fill="#4a90d9" opacity="0.25" transform="rotate(-35 55 120)"/>
+        <ellipse cx="85" cy="72" rx="7" ry="3.5" fill="#4a90d9" opacity="0.25" transform="rotate(-20 85 72)"/>
+      </g>
+    </svg>
+  </div>
+  <!-- Butterfly di section couple -->
+  <div class="butterfly" style="top:10%;right:15%;animation-duration:18s;animation-delay:1s;">
+    <svg width="35" height="26" viewBox="0 0 40 28"><g><ellipse cx="10" cy="12" rx="9" ry="12" fill="#4a90d9" opacity="0.45" style="animation:wingFlap 0.65s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="30" cy="12" rx="9" ry="12" fill="#4a90d9" opacity="0.45" style="animation:wingFlap 0.65s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/><ellipse cx="11" cy="19" rx="6" ry="7" fill="#2563a8" opacity="0.4" style="animation:wingFlap 0.65s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="29" cy="19" rx="6" ry="7" fill="#2563a8" opacity="0.4" style="animation:wingFlap 0.65s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/><ellipse cx="20" cy="14" rx="1.5" ry="8" fill="#1a3a5c" opacity="0.7"/><circle cx="20" cy="7" r="2" fill="#1a3a5c" opacity="0.7"/><line x1="18" y1="6" x2="14" y2="2" stroke="#1a3a5c" stroke-width="0.8" opacity="0.6"/><line x1="22" y1="6" x2="26" y2="2" stroke="#1a3a5c" stroke-width="0.8" opacity="0.6"/></g></svg>
+  </div>
+
+  <div class="reveal">
+    <p class="sec-eyebrow">Mempelai</p>
+    <div class="gold-bar"></div>
+    <h2 class="sec-title">Pengantin Kami</h2>
+  </div>
+
+  <div class="couple-wrap">
+    <div class="person reveal-left">
+      <h3 class="person-name">Neza Habib<br>Azhari</h3>
+      <p class="person-sub">Putra pertama dari<br><strong>Bapak Edi &amp; Ibu Nanda</strong></p>
+    </div>
+    <div class="amp reveal">＆</div>
+    <div class="person reveal-right">
+      <h3 class="person-name">Siska<br>Pandini</h3>
+      <p class="person-sub">Putri kedua dari<br><strong>Bapak Hirfan &amp; Ibu Asmawati</strong></p>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+  <!-- Bunga countdown -->
+  <div class="floral-corner" style="top:0;right:0;opacity:0.25;transform:rotate(90deg);">
+    <svg width="120" height="120" viewBox="0 0 120 120"><path d="M10 110 Q50 70 80 30" stroke="#4a90d9" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><circle cx="80" cy="30" r="11" fill="#dce8f5"/><ellipse cx="80" cy="19" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65"/><ellipse cx="89" cy="24" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(60 89 24)"/><ellipse cx="89" cy="36" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(120 89 36)"/><ellipse cx="80" cy="41" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(180 80 41)"/><ellipse cx="71" cy="36" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(240 71 36)"/><ellipse cx="71" cy="24" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(300 71 24)"/><circle cx="80" cy="30" r="6" fill="#c9a84c" opacity="0.7"/></svg>
+  </div>
+  <!-- Butterfly countdown -->
+  <div class="butterfly" style="top:20%;right:8%;animation-duration:16s;animation-delay:4s;">
+    <svg width="36" height="26" viewBox="0 0 40 28"><g><ellipse cx="10" cy="12" rx="9" ry="12" fill="#f0d98a" opacity="0.55" style="animation:wingFlap 0.6s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="30" cy="12" rx="9" ry="12" fill="#f0d98a" opacity="0.55" style="animation:wingFlap 0.6s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/><ellipse cx="11" cy="19" rx="6" ry="7" fill="#c9a84c" opacity="0.45" style="animation:wingFlap 0.6s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="29" cy="19" rx="6" ry="7" fill="#c9a84c" opacity="0.45" style="animation:wingFlap 0.6s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/><ellipse cx="20" cy="14" rx="1.5" ry="8" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="7" r="2" fill="rgba(255,255,255,0.7)"/><line x1="18" y1="6" x2="14" y2="2" stroke="rgba(255,255,255,0.6)" stroke-width="0.8"/><line x1="22" y1="6" x2="26" y2="2" stroke="rgba(255,255,255,0.6)" stroke-width="0.8"/></g></svg>
+  </div>
+  <div class="butterfly" style="bottom:15%;left:6%;animation-duration:20s;animation-delay:7s;">
+    <svg width="28" height="20" viewBox="0 0 40 28"><g><ellipse cx="10" cy="12" rx="9" ry="12" fill="#4a90d9" opacity="0.4" style="animation:wingFlap 0.8s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="30" cy="12" rx="9" ry="12" fill="#4a90d9" opacity="0.4" style="animation:wingFlap 0.8s ease-in-out infinite 0.2s;transform-origin:21px 14px;"/><ellipse cx="11" cy="19" rx="6" ry="7" fill="#dce8f5" opacity="0.35" style="animation:wingFlap 0.8s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="29" cy="19" rx="6" ry="7" fill="#dce8f5" opacity="0.35" style="animation:wingFlap 0.8s ease-in-out infinite 0.2s;transform-origin:21px 14px;"/><ellipse cx="20" cy="14" rx="1.5" ry="8" fill="rgba(255,255,255,0.7)"/><circle cx="20" cy="7" r="2" fill="rgba(255,255,255,0.7)"/></g></svg>
+  </div>
+
+  <div class="reveal">
+    <p class="sec-eyebrow" style="color:var(--gold-light)">Menuju Hari Istimewa</p>
+    <div class="gold-bar"></div>
+    <h2 class="sec-title" style="color:white">Save the Date</h2>
+    <p style="margin-top:8px;font-size:11px;letter-spacing:4px;color:rgba(255,255,255,0.55);">19 · DESEMBER · 2026</p>
+  </div>
+  <div class="countdown-row reveal">
+    <div class="count-box"><span class="count-num" id="days">00</span><span class="count-lbl">Hari</span></div>
+    <div class="count-box"><span class="count-num" id="hours">00</span><span class="count-lbl">Jam</span></div>
+    <div class="count-box"><span class="count-num" id="minutes">00</span><span class="count-lbl">Menit</span></div>
+    <div class="count-box"><span class="count-num" id="seconds">00</span><span class="count-lbl">Detik</span></div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section id="events">
+  <!-- Bunga events -->
+  <div class="floral-corner" style="bottom:0;right:0;opacity:0.35;">
+    <svg width="150" height="150" viewBox="0 0 150 150" fill="none">
+      <g>
+        <path d="M140 140 Q100 90 70 60 Q40 30 10 10" stroke="#4a90d9" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/>
+        <circle cx="70" cy="60" r="14" fill="#dce8f5"/>
+        <ellipse cx="70" cy="46" rx="5.5" ry="9.5" fill="#4a90d9" opacity="0.65"/>
+        <ellipse cx="81" cy="52" rx="5.5" ry="9.5" fill="#4a90d9" opacity="0.65" transform="rotate(60 81 52)"/>
+        <ellipse cx="81" cy="68" rx="5.5" ry="9.5" fill="#4a90d9" opacity="0.65" transform="rotate(120 81 68)"/>
+        <ellipse cx="70" cy="74" rx="5.5" ry="9.5" fill="#4a90d9" opacity="0.65" transform="rotate(180 70 74)"/>
+        <ellipse cx="59" cy="68" rx="5.5" ry="9.5" fill="#4a90d9" opacity="0.65" transform="rotate(240 59 68)"/>
+        <ellipse cx="59" cy="52" rx="5.5" ry="9.5" fill="#4a90d9" opacity="0.65" transform="rotate(300 59 52)"/>
+        <circle cx="70" cy="60" r="8" fill="#c9a84c" opacity="0.75"/>
+        <circle cx="70" cy="60" r="4" fill="#f0d98a"/>
+        <ellipse cx="90" cy="38" rx="6" ry="3" fill="#4a90d9" opacity="0.3" transform="rotate(-30 90 38)"/>
+        <ellipse cx="50" cy="80" rx="6" ry="3" fill="#4a90d9" opacity="0.3" transform="rotate(-50 50 80)"/>
+        <circle cx="110" cy="115" r="9" fill="#dce8f5"/>
+        <ellipse cx="110" cy="106" rx="3.5" ry="6.5" fill="#2563a8" opacity="0.6"/>
+        <ellipse cx="118" cy="110" rx="3.5" ry="6.5" fill="#2563a8" opacity="0.6" transform="rotate(60 118 110)"/>
+        <ellipse cx="118" cy="120" rx="3.5" ry="6.5" fill="#2563a8" opacity="0.6" transform="rotate(120 118 120)"/>
+        <ellipse cx="110" cy="124" rx="3.5" ry="6.5" fill="#2563a8" opacity="0.6" transform="rotate(180 110 124)"/>
+        <ellipse cx="102" cy="120" rx="3.5" ry="6.5" fill="#2563a8" opacity="0.6" transform="rotate(240 102 120)"/>
+        <ellipse cx="102" cy="110" rx="3.5" ry="6.5" fill="#2563a8" opacity="0.6" transform="rotate(300 102 110)"/>
+        <circle cx="110" cy="115" r="5" fill="#c9a84c" opacity="0.65"/>
+      </g>
+    </svg>
+  </div>
+  <!-- Butterfly events -->
+  <div class="butterfly" style="top:5%;left:5%;animation-duration:13s;animation-delay:2s;">
+    <svg width="34" height="25" viewBox="0 0 40 28"><g><ellipse cx="10" cy="12" rx="9" ry="12" fill="#2563a8" opacity="0.4" style="animation:wingFlap 0.7s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="30" cy="12" rx="9" ry="12" fill="#2563a8" opacity="0.4" style="animation:wingFlap 0.7s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/><ellipse cx="11" cy="19" rx="6" ry="7" fill="#4a90d9" opacity="0.35" style="animation:wingFlap 0.7s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="29" cy="19" rx="6" ry="7" fill="#4a90d9" opacity="0.35" style="animation:wingFlap 0.7s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/><ellipse cx="20" cy="14" rx="1.5" ry="8" fill="#1a3a5c" opacity="0.7"/><circle cx="20" cy="7" r="2" fill="#1a3a5c" opacity="0.7"/><line x1="18" y1="6" x2="14" y2="2" stroke="#1a3a5c" stroke-width="0.8" opacity="0.6"/><line x1="22" y1="6" x2="26" y2="2" stroke="#1a3a5c" stroke-width="0.8" opacity="0.6"/></g></svg>
+  </div>
+
+  <div class="reveal">
+    <p class="sec-eyebrow">Rangkaian Acara</p>
+    <div class="gold-bar"></div>
+    <h2 class="sec-title">Waktu & Tempat</h2>
+  </div>
+  <div class="events-grid">
+    <div class="event-card reveal-left">
+      <p class="event-label">✦ Akad Nikah ✦</p>
+      <h3 class="event-title">Akad</h3>
+      <div class="event-info">
+        <strong>Sabtu, 19 Desember 2026</strong>
+        Pukul 10.00 – 11.00 WITA<br><br>
+        <strong>Lokasi</strong>
+        [Lokasi Acara]
+      </div>
+    </div>
+    <div class="event-card reveal-right">
+      <p class="event-label">✦ Resepsi ✦</p>
+      <h3 class="event-title">Resepsi</h3>
+      <div class="event-info">
+        <strong>Sabtu, 19 Desember 2026</strong>
+        Pukul 11.00 – 12.00 WITA<br><br>
+        <strong>Lokasi</strong>
+        [Lokasi Acara]
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WISHES -->
+<section id="wishes">
+  <!-- Bunga wishes -->
+  <div class="floral-corner" style="top:0;left:0;opacity:0.3;">
+    <svg width="110" height="110" viewBox="0 0 110 110"><path d="M10 100 Q40 70 60 40" stroke="#4a90d9" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><circle cx="60" cy="40" r="11" fill="#dce8f5"/><ellipse cx="60" cy="29" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65"/><ellipse cx="69" cy="34" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(60 69 34)"/><ellipse cx="69" cy="46" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(120 69 46)"/><ellipse cx="60" cy="51" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(180 60 51)"/><ellipse cx="51" cy="46" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(240 51 46)"/><ellipse cx="51" cy="34" rx="4.5" ry="8" fill="#4a90d9" opacity="0.65" transform="rotate(300 51 34)"/><circle cx="60" cy="40" r="6" fill="#c9a84c" opacity="0.7"/></svg>
+  </div>
+
+  <div class="reveal">
+    <p class="sec-eyebrow">Doa & Ucapan</p>
+    <div class="gold-bar"></div>
+    <h2 class="sec-title">Wishes</h2>
+  </div>
+  <div class="wish-form reveal">
+    <input type="text" id="wishName" placeholder="Nama Anda">
+    <select id="wishAttend">
+      <option value="">— Konfirmasi Kehadiran —</option>
+      <option value="hadir">✓ Insya Allah Hadir</option>
+      <option value="absen">✗ Berhalangan Hadir</option>
+    </select>
+    <textarea id="wishText" placeholder="Tulis ucapan & doa untuk mempelai..."></textarea>
+    <button class="btn-wish" onclick="addWish()">Kirim Ucapan</button>
+  </div>
+  <div class="wishes-list" id="wishesList">
+    <div class="wish-item">
+      <p class="wish-name">Keluarga Besar</p>
+      <p class="wish-text">Semoga menjadi keluarga yang sakinah, mawaddah, wa rahmah. Barakallahu lakuma 💙</p>
+      <p class="wish-status">✓ Hadir</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <!-- Bunga closing -->
+  <div class="floral-corner" style="top:0;left:0;">
+    <svg width="160" height="200" viewBox="0 0 160 200" fill="none">
+      <g opacity="0.3">
+        <path d="M15 190 Q50 140 80 90 Q100 60 130 20" stroke="#4a90d9" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+        <circle cx="80" cy="90" r="15" fill="#dce8f5"/>
+        <ellipse cx="80" cy="75" rx="6" ry="10" fill="#4a90d9" opacity="0.7"/><ellipse cx="92" cy="82" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(60 92 82)"/><ellipse cx="92" cy="98" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(120 92 98)"/><ellipse cx="80" cy="105" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(180 80 105)"/><ellipse cx="68" cy="98" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(240 68 98)"/><ellipse cx="68" cy="82" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(300 68 82)"/>
+        <circle cx="80" cy="90" r="8" fill="#c9a84c" opacity="0.8"/>
+        <circle cx="50" cy="140" r="10" fill="#dce8f5"/>
+        <ellipse cx="50" cy="130" rx="4" ry="7" fill="#2563a8" opacity="0.6"/><ellipse cx="59" cy="135" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(60 59 135)"/><ellipse cx="59" cy="145" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(120 59 145)"/><ellipse cx="50" cy="150" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(180 50 150)"/><ellipse cx="41" cy="145" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(240 41 145)"/><ellipse cx="41" cy="135" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(300 41 135)"/>
+        <circle cx="50" cy="140" r="5.5" fill="#c9a84c" opacity="0.65"/>
+      </g>
+    </svg>
+  </div>
+  <div class="floral-corner" style="bottom:0;right:0;transform:rotate(180deg);">
+    <svg width="160" height="200" viewBox="0 0 160 200" fill="none">
+      <g opacity="0.3">
+        <path d="M15 190 Q50 140 80 90 Q100 60 130 20" stroke="#4a90d9" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+        <circle cx="80" cy="90" r="15" fill="#dce8f5"/>
+        <ellipse cx="80" cy="75" rx="6" ry="10" fill="#4a90d9" opacity="0.7"/><ellipse cx="92" cy="82" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(60 92 82)"/><ellipse cx="92" cy="98" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(120 92 98)"/><ellipse cx="80" cy="105" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(180 80 105)"/><ellipse cx="68" cy="98" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(240 68 98)"/><ellipse cx="68" cy="82" rx="6" ry="10" fill="#4a90d9" opacity="0.7" transform="rotate(300 68 82)"/>
+        <circle cx="80" cy="90" r="8" fill="#c9a84c" opacity="0.8"/>
+        <circle cx="50" cy="140" r="10" fill="#dce8f5"/>
+        <ellipse cx="50" cy="130" rx="4" ry="7" fill="#2563a8" opacity="0.6"/><ellipse cx="59" cy="135" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(60 59 135)"/><ellipse cx="59" cy="145" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(120 59 145)"/><ellipse cx="50" cy="150" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(180 50 150)"/><ellipse cx="41" cy="145" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(240 41 145)"/><ellipse cx="41" cy="135" rx="4" ry="7" fill="#2563a8" opacity="0.6" transform="rotate(300 41 135)"/>
+        <circle cx="50" cy="140" r="5.5" fill="#c9a84c" opacity="0.65"/>
+      </g>
+    </svg>
+  </div>
+  <!-- Butterfly closing -->
+  <div class="butterfly" style="top:15%;left:10%;animation-duration:17s;animation-delay:1s;">
+    <svg width="38" height="28" viewBox="0 0 40 28"><g><ellipse cx="10" cy="12" rx="9" ry="12" fill="#4a90d9" opacity="0.35" style="animation:wingFlap 0.65s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="30" cy="12" rx="9" ry="12" fill="#4a90d9" opacity="0.35" style="animation:wingFlap 0.65s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/><ellipse cx="11" cy="19" rx="6" ry="7" fill="#dce8f5" opacity="0.3" style="animation:wingFlap 0.65s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="29" cy="19" rx="6" ry="7" fill="#dce8f5" opacity="0.3" style="animation:wingFlap 0.65s ease-in-out infinite 0.1s;transform-origin:21px 14px;"/><ellipse cx="20" cy="14" rx="1.5" ry="8" fill="rgba(255,255,255,0.6)"/><circle cx="20" cy="7" r="2" fill="rgba(255,255,255,0.6)"/></g></svg>
+  </div>
+  <div class="butterfly" style="bottom:20%;right:8%;animation-duration:22s;animation-delay:6s;">
+    <svg width="30" height="22" viewBox="0 0 40 28"><g><ellipse cx="10" cy="12" rx="9" ry="12" fill="#c9a84c" opacity="0.4" style="animation:wingFlap 0.8s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="30" cy="12" rx="9" ry="12" fill="#c9a84c" opacity="0.4" style="animation:wingFlap 0.8s ease-in-out infinite 0.2s;transform-origin:21px 14px;"/><ellipse cx="11" cy="19" rx="6" ry="7" fill="#f0d98a" opacity="0.35" style="animation:wingFlap 0.8s ease-in-out infinite;transform-origin:19px 14px;"/><ellipse cx="29" cy="19" rx="6" ry="7" fill="#f0d98a" opacity="0.35" style="animation:wingFlap 0.8s ease-in-out infinite 0.2s;transform-origin:21px 14px;"/><ellipse cx="20" cy="14" rx="1.5" ry="8" fill="rgba(255,255,255,0.6)"/><circle cx="20" cy="7" r="2" fill="rgba(255,255,255,0.6)"/></g></svg>
+  </div>
+
+  <div class="reveal">
+    <div class="gold-bar"></div>
+    <h2 class="closing-title">Neza & Siska</h2>
+    <p class="closing-body">
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu dan Sahabat sekalian berkenan hadir pada acara kami.<br><br>
+      Wassalamu'alaikum Warahmatullahi Wabarakatuh
+    </p>
+    <div class="gold-bar"></div>
+    <p class="closing-couple">Neza Habib Azhari & Siska Pandini</p>
+    <p class="closing-bottom">19 Desember 2026 · [Lokasi Acara]</p>
+  </div>
+</section>
+
+</div><!-- end #main -->
+
+<script>
+function openInvitation() {
+  document.getElementById('cover').style.display = 'none';
+  document.getElementById('main').style.display = 'block';
+  startCountdown();
+  initScrollReveal();
+  tryPlayMusic();
+}
+
+// ===== SCROLL REVEAL =====
+function initScrollReveal() {
+  const els = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  els.forEach(el => observer.observe(el));
+}
+
+// ===== COUNTDOWN =====
+function startCountdown() {
+  const target = new Date('2026-12-19T10:00:00+08:00');
+  function update() {
+    const diff = target - new Date();
+    if (diff <= 0) {
+      ['days','hours','minutes','seconds'].forEach(id => document.getElementById(id).textContent = '00');
+      return;
+    }
+    document.getElementById('days').textContent    = String(Math.floor(diff/86400000)).padStart(2,'0');
+    document.getElementById('hours').textContent   = String(Math.floor(diff%86400000/3600000)).padStart(2,'0');
+    document.getElementById('minutes').textContent = String(Math.floor(diff%3600000/60000)).padStart(2,'0');
+    document.getElementById('seconds').textContent = String(Math.floor(diff%60000/1000)).padStart(2,'0');
+  }
+  update(); setInterval(update, 1000);
+}
+
+// ===== MUSIC =====
+let playing = false;
+function tryPlayMusic() {
+  const audio = document.getElementById('bgAudio');
+  audio.play().then(() => { playing = true; updateMusicBtn(); }).catch(() => {});
+}
+function toggleMusic() {
+  const audio = document.getElementById('bgAudio');
+  if (playing) { audio.pause(); playing = false; }
+  else { audio.play().catch(() => {}); playing = true; }
+  updateMusicBtn();
+}
+function updateMusicBtn() {
+  const btn = document.getElementById('musicBtn');
+  btn.textContent = playing ? '♫' : '♪';
+  playing ? btn.classList.add('playing') : btn.classList.remove('playing');
+}
+
+// ===== WISHES =====
+function addWish() {
+  const name   = document.getElementById('wishName').value.trim();
+  const text   = document.getElementById('wishText').value.trim();
+  const attend = document.getElementById('wishAttend').value;
+  if (!name || !text) { alert('Mohon isi nama dan ucapan 💙'); return; }
+  const list = document.getElementById('wishesList');
+  const item = document.createElement('div');
+  item.className = 'wish-item';
+  item.innerHTML = `<p class="wish-name">${name}</p><p class="wish-text">${text}</p>${attend ? `<p class="wish-status">${attend==='hadir'?'✓ Hadir':'✗ Berhalangan'}</p>` : ''}`;
+  list.insertBefore(item, list.firstChild);
+  document.getElementById('wishName').value = '';
+  document.getElementById('wishText').value = '';
+  document.getElementById('wishAttend').value = '';
+}
+</script>
+</body>
+</html>
