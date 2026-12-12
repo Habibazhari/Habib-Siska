@@ -297,9 +297,86 @@ section { padding:80px 24px; text-align:center; position:relative; overflow:hidd
   .countdown-row { gap:8px; }
   .count-num { font-size:34px; }
 }
+
+/* ===== AMPLOP ===== */
+#envelope { position:fixed; inset:0; z-index:300; display:none; align-items:center; justify-content:center;
+  background:radial-gradient(circle at 50% 40%, #1e4976, #0d2540 75%); transition:opacity 0.7s; }
+#envelope.show { display:flex; }
+#envelope.hide { opacity:0; pointer-events:none; }
+.env { position:relative; width:min(300px,82vw); height:200px; margin-top:80px; perspective:900px; animation:fadeUp 0.6s both; }
+.env-back, .env-front, .env-flap, .env-letter { position:absolute; left:0; right:0; }
+.env-back { top:0; bottom:0; background:#b99a45; border-radius:8px; box-shadow:0 20px 50px rgba(0,0,0,0.45); }
+.env-letter { left:14px; right:14px; top:12px; height:176px; background:#fffdf8; border-radius:6px; z-index:2;
+  text-align:center; padding-top:22px; color:var(--blue-deep); transition:transform 0.9s ease 0.7s; }
+.env-letter small { display:block; font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--blue-mid); }
+.env-letter span { display:block; font-family:'Great Vibes',cursive; font-size:38px; margin-top:6px; }
+.env-front { bottom:0; height:100%; z-index:3; border-radius:0 0 8px 8px;
+  background:linear-gradient(160deg,#f3e3ac,#d9bb67); clip-path:polygon(0 25%,50% 68%,100% 25%,100% 100%,0 100%); }
+.env-flap { top:0; height:62%; z-index:4; transform-origin:top; background:linear-gradient(180deg,#e9d38f,#c9a84c);
+  clip-path:polygon(0 0,100% 0,50% 100%); transition:transform 0.7s ease, z-index 0s 0.35s; }
+.env-seal { position:absolute; left:50%; top:62%; transform:translate(-50%,-50%); z-index:5; width:62px; height:62px;
+  border-radius:50%; background:radial-gradient(circle at 35% 35%, #2563a8, #0d2540); color:var(--gold-light);
+  border:2px solid var(--gold-light); font-family:'Cormorant Garamond',serif; font-size:18px;
+  display:flex; align-items:center; justify-content:center; transition:opacity 0.3s, transform 0.3s; }
+.env.open .env-seal { opacity:0; transform:translate(-50%,-50%) scale(1.6); }
+.env.open .env-flap { transform:rotateX(180deg); z-index:1; }
+.env.open .env-letter { transform:translateY(-105px); }
+
+/* ===== KELOPAK ===== */
+.petal { position:fixed; top:-30px; z-index:150; pointer-events:none; border-radius:100% 0 100% 0;
+  animation:petalFall linear infinite; }
+@keyframes petalFall {
+  0% { transform:translate(0,0) rotate(0deg); }
+  50% { transform:translate(45px,55vh) rotate(200deg); }
+  100% { transform:translate(-10px,110vh) rotate(420deg); }
+}
+
+/* ===== SENTUHAN EMAS ===== */
+.cover-title, .closing-title { padding:0 8px; }
+.monogram { width:84px; height:84px; margin:0 auto 18px; border-radius:50%; border:1px solid var(--gold);
+  outline:1px solid rgba(201,168,76,0.4); outline-offset:6px; display:flex; align-items:center; justify-content:center;
+  font-family:'Cormorant Garamond',serif; font-size:24px; color:var(--gold-light); opacity:0; animation:fadeUp 1s 0.2s forwards; }
+.closing-couple { background:linear-gradient(90deg,var(--gold),#fff6c9,var(--gold)); background-size:200% auto;
+  -webkit-background-clip:text; background-clip:text; color:transparent; animation:shimmer 3.5s linear infinite; }
+@keyframes shimmer { to { background-position:-200% center; } }
+#progress { position:fixed; top:0; left:0; height:3px; width:0; z-index:250;
+  background:linear-gradient(90deg,var(--gold),var(--gold-light)); }
+.action-row { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:28px; position:relative; z-index:6; }
+.btn-action { padding:14px 26px; border-radius:40px; text-decoration:none; font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; background:var(--blue-deep); color:#fff; border:1px solid var(--gold);
+  box-shadow:0 6px 18px rgba(26,58,92,0.2); transition:transform 0.3s; }
+.btn-action:hover { transform:translateY(-3px); }
+
+@media (prefers-reduced-motion: reduce) { .petal { display:none; } }
+
+/* ===== CERITA CINTA ===== */
+#story { background:white; }
+.timeline { position:relative; max-width:480px; margin:36px auto 0; text-align:left; }
+.timeline::before { content:''; position:absolute; left:11px; top:8px; bottom:8px; width:1px;
+  background:linear-gradient(var(--gold), var(--blue-light), var(--gold)); }
+.story-item { position:relative; padding:0 0 22px 42px; }
+.story-item::before { content:'♥'; position:absolute; left:0; top:14px; width:23px; height:23px; border-radius:50%;
+  background:var(--blue-deep); border:1px solid var(--gold); color:var(--gold-light); font-size:11px;
+  display:flex; align-items:center; justify-content:center; }
+.story-card { background:var(--cream); border-radius:14px; padding:18px 20px; box-shadow:0 4px 18px rgba(26,58,92,0.08); }
+.story-date { font-size:9px; letter-spacing:3px; color:var(--gold); text-transform:uppercase; }
+.story-card h3 { font-family:'Cormorant Garamond',serif; font-size:23px; margin:4px 0 6px; color:var(--blue-deep); }
+.story-card p:last-child { font-size:12px; line-height:1.9; color:#666; }
 </style>
 </head>
 <body>
+
+<!-- AMPLOP -->
+<div id="envelope">
+  <div class="env">
+    <div class="env-back"></div>
+    <div class="env-letter"><small>The Wedding of</small><span>Neza &amp; Siska</span></div>
+    <div class="env-front"></div>
+    <div class="env-flap"></div>
+    <div class="env-seal">N&amp;S</div>
+  </div>
+</div>
+<div id="progress"></div>
 
 <!-- AUDIO -->
 <audio id="bgAudio" loop>
@@ -414,12 +491,13 @@ section { padding:80px 24px; text-align:center; position:relative; overflow:hidd
   </div>
 
   <div class="cover-inner">
+    <div class="monogram">N&amp;S</div>
     <p class="cover-tag">Bismillahirrahmanirrahim</p>
     <p class="cover-wedding">The Wedding of</p>
     <h1 class="cover-title">Neza & Siska</h1>
     <div class="cover-divider"></div>
     <p class="cover-date">29 · Desember · 2026 · Ampenan</p>
-    <button class="btn-open" onclick="openInvitation()">✦ Buka Undangan ✦</button>
+    <button class="btn-open" onclick="openEnvelope()">✦ Buka Undangan ✦</button>
   </div>
 </section>
 
@@ -522,6 +600,52 @@ section { padding:80px 24px; text-align:center; position:relative; overflow:hidd
   </div>
 </section>
 
+<!-- CERITA CINTA -->
+<section id="story">
+  <div class="reveal">
+    <p class="sec-eyebrow">Perjalanan Kami</p>
+    <div class="gold-bar"></div>
+    <h2 class="sec-title">Cerita Cinta</h2>
+  </div>
+  <div class="timeline">
+    <div class="story-item reveal">
+      <div class="story-card">
+        <p class="story-date">Awal September</p>
+        <h3>Pertemuan Pertama</h3>
+        <p>Di awal September, sebuah perkenalan sederhana mempertemukan Neza dan Siska. Tak ada yang menyangka, satu sapaan singkat menjadi awal dari cerita yang panjang.</p>
+      </div>
+    </div>
+    <div class="story-item reveal">
+      <div class="story-card">
+        <p class="story-date">Akhir September</p>
+        <h3>Semakin Dekat</h3>
+        <p>Obrolan yang semula singkat berubah menjadi kabar yang selalu dinanti. Di antara tawa dan cerita, tumbuh rasa nyaman yang sulit dijelaskan.</p>
+      </div>
+    </div>
+    <div class="story-item reveal">
+      <div class="story-card">
+        <p class="story-date">Oktober</p>
+        <h3>Menyatukan Niat</h3>
+        <p>Neza memberanikan diri menyampaikan niat baiknya. Siska menyambutnya dengan senyum, dan keduanya sepakat melangkah dengan serius.</p>
+      </div>
+    </div>
+    <div class="story-item reveal">
+      <div class="story-card">
+        <p class="story-date">November</p>
+        <h3>Restu Keluarga</h3>
+        <p>Dua keluarga dipertemukan dalam suasana hangat. Dengan doa dan restu orang tua, jalan menuju pernikahan pun dimantapkan.</p>
+      </div>
+    </div>
+    <div class="story-item reveal">
+      <div class="story-card">
+        <p class="story-date">29 Desember 2026</p>
+        <h3>Hari Bahagia</h3>
+        <p>Insya Allah, kami mengikat janji suci untuk saling menjaga, menua bersama, dan menjadikan rumah tempat pulang yang penuh cinta.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- COUNTDOWN -->
 <section id="countdown">
   <!-- Bunga countdown -->
@@ -610,6 +734,10 @@ section { padding:80px 24px; text-align:center; position:relative; overflow:hidd
         Ampenan
       </div>
     </div>
+  </div>
+  <div class="action-row reveal">
+    <a class="btn-action" href="https://www.google.com/maps/search/?api=1&amp;query=Ampenan%2C+Mataram" target="_blank" rel="noopener">Buka Google Maps</a>
+    <a class="btn-action" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan+Neza+%26+Siska&amp;dates=20261229T020000Z/20261229T040000Z&amp;location=Ampenan%2C+Mataram" target="_blank" rel="noopener">Simpan ke Kalender</a>
   </div>
 </section>
 
@@ -704,6 +832,40 @@ function openInvitation() {
   initScrollReveal();
   tryPlayMusic();
 }
+
+// ===== AMPLOP =====
+function openEnvelope() {
+  const overlay = document.getElementById('envelope');
+  overlay.classList.add('show');
+  tryPlayMusic();
+  setTimeout(() => overlay.querySelector('.env').classList.add('open'), 700);
+  setTimeout(() => {
+    openInvitation();
+    window.scrollTo(0, 0);
+    overlay.classList.add('hide');
+    startPetals();
+  }, 2900);
+  setTimeout(() => overlay.remove(), 3700);
+}
+
+// ===== KELOPAK BERJATUHAN =====
+function startPetals() {
+  const colors = ['#f0d98a', '#c9a84c', '#8fb8e8', '#dce8f5'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('span');
+    const size = 8 + Math.random() * 9;
+    p.className = 'petal';
+    p.style.cssText = `left:${Math.random()*100}%;width:${size}px;height:${size}px;background:${colors[i%4]};` +
+      `opacity:${0.5+Math.random()*0.4};animation-duration:${9+Math.random()*9}s;animation-delay:${Math.random()*8}s`;
+    document.body.appendChild(p);
+  }
+}
+
+// ===== GARIS PROGRES =====
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('progress').style.width = (max > 0 ? window.scrollY / max * 100 : 0) + '%';
+});
 
 // ===== SCROLL REVEAL =====
 function initScrollReveal() {
